@@ -1,1 +1,2 @@
-uid,title,platform,platform_id,format,region,year,developer,publisher,genre,rawg_id,cover_url,rating,completed,condition,box_set,barcode,wishlist,hidden,notes,added
+"uid","title","platform","platform_id","format","region","year","developer","publisher","genre","rawg_id","cover_url","rating","completed","condition","box_set","barcode","wishlist","hidden","notes","added"
+"1","Super Mario Bros. 3","NES","nes","Cartridge","PAL","1988","Nintendo","Nintendo","Action|Adventure|Platformer","24030","https://media.rawg.io/media/games/8f8/8f848239e24815506ff20eab31c6d6a9.jpg","4.37","","Boxed","","","","","","2026-12-10"
