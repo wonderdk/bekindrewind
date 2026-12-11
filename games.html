@@ -261,7 +261,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;margin
     <nav>
       <span class="nav-item on" id="nav-collection" onclick="go('collection')">BOARDS</span>
       <span class="nav-item" id="nav-all" onclick="go('all')">ALL</span>
-      <span class="nav-item" id="nav-wishlist" onclick="go('wishlist')">WISHLIST<span class="nav-badge" id="wish-badge"></span></span>
+      <span class="nav-item" id="nav-wishlist" onclick="go('wishlist')">WISHLIST</span>
       <span class="nav-item" id="nav-stats" onclick="go('stats')">STATS</span>
       <span class="add-btn" onclick="openAdd()">+ ADD</span>
     </nav>
@@ -365,12 +365,12 @@ let GH_TOKEN=localStorage.getItem('gh_token')||'';           // shared with the 
 let RAWG_KEY=localStorage.getItem('rawg_key')||'';
 
 const PLATFORMS=[
-  {id:'nes',   name:'NES',          full:'Nintendo Entertainment System', color:'#e4002b', glow:'#ff0040', icon:'i-cart', fmt:'Cartridge'},
+  {id:'nes',   name:'NES',          full:'Nintendo Entertainment System', color:'#e4002b', glow:'#ff0040', icon:'i-cart', fmt:'Cartridge', owned:true},
   {id:'snes',  name:'SNES',         full:'Super Nintendo',                color:'#b07cff', glow:'#7c3aed', icon:'i-cart', fmt:'Cartridge'},
   {id:'n64',   name:'N64',          full:'Nintendo 64',                   color:'#3fd94a', glow:'#1f8f10', icon:'i-cart', fmt:'Cartridge'},
-  {id:'gb',    name:'GAME BOY',     full:'Game Boy',                      color:'#9bbc0f', glow:'#3f8f10', icon:'i-hand', fmt:'Cartridge'},
-  {id:'gba',   name:'GBA',          full:'Game Boy Advance',              color:'#6a5fff', glow:'#1a2cff', icon:'i-hand', fmt:'Cartridge'},
-  {id:'gc',    name:'GAMECUBE',     full:'Nintendo GameCube',             color:'#8a6fff', glow:'#4b2e90', icon:'i-disc', fmt:'Disc'},
+  {id:'gb',    name:'GAME BOY',     full:'Game Boy',                      color:'#9bbc0f', glow:'#3f8f10', icon:'i-hand', fmt:'Cartridge', owned:true},
+  {id:'gba',   name:'GBA',          full:'Game Boy Advance',              color:'#6a5fff', glow:'#1a2cff', icon:'i-hand', fmt:'Cartridge', owned:true},
+  {id:'gc',    name:'GAMECUBE',     full:'Nintendo GameCube',             color:'#8a6fff', glow:'#4b2e90', icon:'i-disc', fmt:'Disc', owned:true},
   {id:'wii',   name:'WII',          full:'Nintendo Wii',                  color:'#4fd8ff', glow:'#1aa8ff', icon:'i-disc', fmt:'Disc'},
   {id:'ds',    name:'DS',           full:'Nintendo DS',                   color:'#c6ccd2', glow:'#8aa0b0', icon:'i-hand', fmt:'Cartridge'},
   {id:'switch',name:'SWITCH',       full:'Nintendo Switch',               color:'#ff4d4d', glow:'#ff0040', icon:'i-hand', fmt:'Cartridge'},
@@ -384,7 +384,7 @@ const PLATFORMS=[
   {id:'psp',   name:'PSP',          full:'PlayStation Portable',          color:'#9aa6b2', glow:'#6f9fbf', icon:'i-hand', fmt:'Disc'},
   {id:'xbox',  name:'XBOX',         full:'Xbox',                          color:'#9bdc3a', glow:'#3f8f10', icon:'i-disc', fmt:'Disc'},
   {id:'x360',  name:'XBOX 360',     full:'Xbox 360',                      color:'#8dff6a', glow:'#3f8f10', icon:'i-disc', fmt:'Disc'},
-  {id:'other', name:'OTHER',        full:'Other platform',                color:'#6ad0ff', glow:'#1a8cff', icon:'i-cart', fmt:'Cartridge'},
+  {id:'other', name:'OTHER',        full:'Other platform',                color:'#6ad0ff', glow:'#1a8cff', icon:'i-cart', fmt:'Cartridge', owned:true},
 ];
 const PMAP=Object.fromEntries(PLATFORMS.map(p=>[p.id,p]));
 // RAWG platform slug -> our id (best effort)
@@ -526,10 +526,7 @@ function platformsWithGames(){
   const list=PLATFORMS.filter(p=>ids.has(p.id));
   return list.length?list:[PMAP.nes];  // show something before the first game
 }
-function refreshBadges(){
-  const wb=document.getElementById('wish-badge');const wc=games.filter(isWish).length;
-  wb.textContent=wc?`(${wc})`:'';
-}
+function refreshBadges(){/* wishlist count intentionally not shown in the nav */}
 
 /* ---------- navigation ---------- */
 function go(v){
@@ -761,7 +758,7 @@ function showForm(){
       <div style="flex:1;min-width:0"><input class="m-in" id="fld-title" value="${esc(p.title)}" placeholder="Game title"></div>
     </div>
     <div class="field-grid">
-      <div class="fld"><label>PLATFORM</label><select id="fld-platform" onchange="syncFormat()">${PLATFORMS.map(pl=>`<option value="${pl.id}" ${pl.id===p.platform_id?'selected':''}>${pl.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>PLATFORM</label><select id="fld-platform" onchange="syncFormat()">${PLATFORMS.filter(pl=>pl.owned||pl.id===p.platform_id).map(pl=>`<option value="${pl.id}" ${pl.id===p.platform_id?'selected':''}>${pl.name}</option>`).join('')}</select></div>
       <div class="fld"><label>FORMAT</label><select id="fld-format">${FORMATS.map(f=>`<option ${f===curFmt?'selected':''}>${f}</option>`).join('')}</select></div>
       <div class="fld"><label>REGION</label><select id="fld-region">${REGIONS.map(r=>`<option ${r===curRegion?'selected':''}>${r}</option>`).join('')}</select></div>
       <div class="fld"><label>CONDITION</label><select id="fld-condition">${CONDITIONS.map(c=>`<option ${c===curCond?'selected':''}>${c}</option>`).join('')}</select></div>
