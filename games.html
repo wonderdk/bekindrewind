@@ -332,7 +332,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;margin
       <div id="add-form" style="display:none"></div>
     </div>
     <div class="m-foot" id="add-foot" style="display:none">
-      <span class="m-ghost" onclick="backToSearch()">BACK</span>
+      <span class="m-ghost" id="add-back" onclick="backToSearch()">BACK</span>
       <span class="m-save" id="add-save" onclick="saveGame()">SAVE TO SHELF</span>
     </div>
   </div>
@@ -365,26 +365,26 @@ let GH_TOKEN=localStorage.getItem('gh_token')||'';           // shared with the 
 let RAWG_KEY=localStorage.getItem('rawg_key')||'';
 
 const PLATFORMS=[
-  {id:'nes',   name:'NES',          full:'Nintendo Entertainment System', color:'#e4002b', glow:'#ff0040', icon:'i-cart'},
-  {id:'snes',  name:'SNES',         full:'Super Nintendo',                color:'#b07cff', glow:'#7c3aed', icon:'i-cart'},
-  {id:'n64',   name:'N64',          full:'Nintendo 64',                   color:'#3fd94a', glow:'#1f8f10', icon:'i-cart'},
-  {id:'gb',    name:'GAME BOY',     full:'Game Boy',                      color:'#9bbc0f', glow:'#3f8f10', icon:'i-hand'},
-  {id:'gba',   name:'GBA',          full:'Game Boy Advance',              color:'#6a5fff', glow:'#1a2cff', icon:'i-hand'},
-  {id:'gc',    name:'GAMECUBE',     full:'Nintendo GameCube',             color:'#8a6fff', glow:'#4b2e90', icon:'i-disc'},
-  {id:'wii',   name:'WII',          full:'Nintendo Wii',                  color:'#4fd8ff', glow:'#1aa8ff', icon:'i-disc'},
-  {id:'ds',    name:'DS',           full:'Nintendo DS',                   color:'#c6ccd2', glow:'#8aa0b0', icon:'i-hand'},
-  {id:'switch',name:'SWITCH',       full:'Nintendo Switch',               color:'#ff4d4d', glow:'#ff0040', icon:'i-hand'},
-  {id:'md',    name:'MEGA DRIVE',   full:'Sega Mega Drive / Genesis',     color:'#2f6bff', glow:'#1a2cff', icon:'i-cart'},
-  {id:'sms',   name:'MASTER SYS.',  full:'Sega Master System',            color:'#2fb0ff', glow:'#1a8cff', icon:'i-cart'},
-  {id:'saturn',name:'SATURN',       full:'Sega Saturn',                   color:'#c6ccd2', glow:'#8aa0b0', icon:'i-disc'},
-  {id:'dc',    name:'DREAMCAST',    full:'Sega Dreamcast',                color:'#ff8a1a', glow:'#ff5a00', icon:'i-disc'},
-  {id:'ps1',   name:'PS1',          full:'PlayStation',                   color:'#b6bcc4', glow:'#8aa0b0', icon:'i-disc'},
-  {id:'ps2',   name:'PS2',          full:'PlayStation 2',                 color:'#3f7bff', glow:'#1a2cff', icon:'i-disc'},
-  {id:'ps3',   name:'PS3',          full:'PlayStation 3',                 color:'#4fd8ff', glow:'#1aa8ff', icon:'i-disc'},
-  {id:'psp',   name:'PSP',          full:'PlayStation Portable',          color:'#9aa6b2', glow:'#6f9fbf', icon:'i-hand'},
-  {id:'xbox',  name:'XBOX',         full:'Xbox',                          color:'#9bdc3a', glow:'#3f8f10', icon:'i-disc'},
-  {id:'x360',  name:'XBOX 360',     full:'Xbox 360',                      color:'#8dff6a', glow:'#3f8f10', icon:'i-disc'},
-  {id:'other', name:'OTHER',        full:'Other platform',                color:'#6ad0ff', glow:'#1a8cff', icon:'i-cart'},
+  {id:'nes',   name:'NES',          full:'Nintendo Entertainment System', color:'#e4002b', glow:'#ff0040', icon:'i-cart', fmt:'Cartridge'},
+  {id:'snes',  name:'SNES',         full:'Super Nintendo',                color:'#b07cff', glow:'#7c3aed', icon:'i-cart', fmt:'Cartridge'},
+  {id:'n64',   name:'N64',          full:'Nintendo 64',                   color:'#3fd94a', glow:'#1f8f10', icon:'i-cart', fmt:'Cartridge'},
+  {id:'gb',    name:'GAME BOY',     full:'Game Boy',                      color:'#9bbc0f', glow:'#3f8f10', icon:'i-hand', fmt:'Cartridge'},
+  {id:'gba',   name:'GBA',          full:'Game Boy Advance',              color:'#6a5fff', glow:'#1a2cff', icon:'i-hand', fmt:'Cartridge'},
+  {id:'gc',    name:'GAMECUBE',     full:'Nintendo GameCube',             color:'#8a6fff', glow:'#4b2e90', icon:'i-disc', fmt:'Disc'},
+  {id:'wii',   name:'WII',          full:'Nintendo Wii',                  color:'#4fd8ff', glow:'#1aa8ff', icon:'i-disc', fmt:'Disc'},
+  {id:'ds',    name:'DS',           full:'Nintendo DS',                   color:'#c6ccd2', glow:'#8aa0b0', icon:'i-hand', fmt:'Cartridge'},
+  {id:'switch',name:'SWITCH',       full:'Nintendo Switch',               color:'#ff4d4d', glow:'#ff0040', icon:'i-hand', fmt:'Cartridge'},
+  {id:'md',    name:'MEGA DRIVE',   full:'Sega Mega Drive / Genesis',     color:'#2f6bff', glow:'#1a2cff', icon:'i-cart', fmt:'Cartridge'},
+  {id:'sms',   name:'MASTER SYS.',  full:'Sega Master System',            color:'#2fb0ff', glow:'#1a8cff', icon:'i-cart', fmt:'Cartridge'},
+  {id:'saturn',name:'SATURN',       full:'Sega Saturn',                   color:'#c6ccd2', glow:'#8aa0b0', icon:'i-disc', fmt:'Disc'},
+  {id:'dc',    name:'DREAMCAST',    full:'Sega Dreamcast',                color:'#ff8a1a', glow:'#ff5a00', icon:'i-disc', fmt:'Disc'},
+  {id:'ps1',   name:'PS1',          full:'PlayStation',                   color:'#b6bcc4', glow:'#8aa0b0', icon:'i-disc', fmt:'Disc'},
+  {id:'ps2',   name:'PS2',          full:'PlayStation 2',                 color:'#3f7bff', glow:'#1a2cff', icon:'i-disc', fmt:'Disc'},
+  {id:'ps3',   name:'PS3',          full:'PlayStation 3',                 color:'#4fd8ff', glow:'#1aa8ff', icon:'i-disc', fmt:'Disc'},
+  {id:'psp',   name:'PSP',          full:'PlayStation Portable',          color:'#9aa6b2', glow:'#6f9fbf', icon:'i-hand', fmt:'Disc'},
+  {id:'xbox',  name:'XBOX',         full:'Xbox',                          color:'#9bdc3a', glow:'#3f8f10', icon:'i-disc', fmt:'Disc'},
+  {id:'x360',  name:'XBOX 360',     full:'Xbox 360',                      color:'#8dff6a', glow:'#3f8f10', icon:'i-disc', fmt:'Disc'},
+  {id:'other', name:'OTHER',        full:'Other platform',                color:'#6ad0ff', glow:'#1a8cff', icon:'i-cart', fmt:'Cartridge'},
 ];
 const PMAP=Object.fromEntries(PLATFORMS.map(p=>[p.id,p]));
 // RAWG platform slug -> our id (best effort)
@@ -395,9 +395,9 @@ const RAWG_PLATFORM={
   'sega-master-system':'sms','sega-saturn':'saturn',dreamcast:'dc',playstation:'ps1','playstation1':'ps1','playstation2':'ps2',
   'playstation3':'ps3',psp:'psp','xbox-old':'xbox',xbox:'xbox','xbox360':'x360','xbox-360':'x360'
 };
-const FORMATS=['Cartridge','Disc','Boxed','Loose','Other'];
+const FORMATS=['Cartridge','Disc','Other'];
 const REGIONS=['PAL','NTSC-U','NTSC-J','Region-free','—'];
-const CONDITIONS=['CIB','Loose','Sealed','Boxed','—'];
+const CONDITIONS=['Sealed','CIB','Boxed','Loose','—'];
 
 let games=[];
 let csvFields=['uid','title','platform','platform_id','format','region','year','developer','publisher','genre','rawg_id','cover_url','rating','completed','condition','box_set','barcode','wishlist','hidden','notes','added'];
@@ -674,6 +674,7 @@ function openDetail(uid){
           ${wish?`<span class="act done" onclick="moveToShelf('${g.uid}')">GOT IT &#9654; SHELF</span>
                   <span class="act" onclick="removeWish('${g.uid}')">REMOVE</span>`
                 :`<span class="act ${done?'done':''}" onclick="toggleDone('${g.uid}',true)">${done?'✓ COMPLETED':'MARK COMPLETED'}</span>`}
+          <span class="act" onclick="openEdit('${g.uid}')">EDIT</span>
           ${g.rawg_id?`<a class="act" href="https://rawg.io/games/${esc(g.rawg_id)}" target="_blank" rel="noopener">RAWG &#8599;</a>`:''}
           <span class="act danger" onclick="del('${g.uid}')">DELETE</span>
         </div>
@@ -736,10 +737,23 @@ async function pick(id){
   }catch(e){box.innerHTML=`<div class="m-status">${esc(e.message)}</div>`;}
 }
 function manualAdd(){pendingPick={title:'',year:'',rawg_id:'',cover_url:'',rating:'',developer:'',publisher:'',genre:'',platform_id:'nes'};showForm();}
+function openEdit(uid){
+  const g=games.find(x=>x.uid===uid);if(!g)return;
+  pendingPick={editUid:uid,title:g.title,year:g.year,rawg_id:g.rawg_id,cover_url:g.cover_url,rating:g.rating,
+    developer:g.developer,publisher:g.publisher,genre:g.genre,platform_id:g.platform_id,format:g.format,
+    region:g.region,condition:g.condition,barcode:g.barcode,notes:g.notes,box_set:g.box_set,wishlist:g.wishlist};
+  document.getElementById('add-modal').classList.add('open');
+  showForm();
+}
+// keep the format select in step with the chosen platform's default medium
+function syncFormat(){const pid=document.getElementById('fld-platform').value;const sel=document.getElementById('fld-format');if(sel)sel.value=PMAP[pid]?.fmt||'Cartridge';}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
 function showForm(){
-  const p=pendingPick;const defFmt=['i-disc'].includes(PMAP[p.platform_id]?.icon)?'Disc':'Cartridge';
+  const p=pendingPick;const editing=!!p.editUid;
+  const curFmt=p.format||PMAP[p.platform_id]?.fmt||'Cartridge';
+  const curRegion=p.region||'PAL',curCond=p.condition||'CIB',curTarget=p.wishlist==='true'?'wishlist':'collection';
   document.getElementById('add-search-wrap').style.display='none';
-  document.getElementById('add-title').textContent=p.rawg_id?'CONFIRM GAME':'MANUAL ADD';
+  document.getElementById('add-title').textContent=editing?'EDIT GAME':(p.rawg_id?'CONFIRM GAME':'MANUAL ADD');
   const form=document.getElementById('add-form');form.style.display='';
   form.innerHTML=`
     <div class="picked">
@@ -747,40 +761,58 @@ function showForm(){
       <div style="flex:1;min-width:0"><input class="m-in" id="fld-title" value="${esc(p.title)}" placeholder="Game title"></div>
     </div>
     <div class="field-grid">
-      <div class="fld"><label>PLATFORM</label><select id="fld-platform">${PLATFORMS.map(pl=>`<option value="${pl.id}" ${pl.id===p.platform_id?'selected':''}>${pl.name}</option>`).join('')}</select></div>
-      <div class="fld"><label>FORMAT</label><select id="fld-format">${FORMATS.map(f=>`<option ${f===defFmt?'selected':''}>${f}</option>`).join('')}</select></div>
-      <div class="fld"><label>REGION</label><select id="fld-region">${REGIONS.map(r=>`<option ${r==='PAL'?'selected':''}>${r}</option>`).join('')}</select></div>
-      <div class="fld"><label>CONDITION</label><select id="fld-condition">${CONDITIONS.map(c=>`<option ${c==='CIB'?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="fld"><label>PLATFORM</label><select id="fld-platform" onchange="syncFormat()">${PLATFORMS.map(pl=>`<option value="${pl.id}" ${pl.id===p.platform_id?'selected':''}>${pl.name}</option>`).join('')}</select></div>
+      <div class="fld"><label>FORMAT</label><select id="fld-format">${FORMATS.map(f=>`<option ${f===curFmt?'selected':''}>${f}</option>`).join('')}</select></div>
+      <div class="fld"><label>REGION</label><select id="fld-region">${REGIONS.map(r=>`<option ${r===curRegion?'selected':''}>${r}</option>`).join('')}</select></div>
+      <div class="fld"><label>CONDITION</label><select id="fld-condition">${CONDITIONS.map(c=>`<option ${c===curCond?'selected':''}>${c}</option>`).join('')}</select></div>
       <div class="fld"><label>YEAR</label><input id="fld-year" inputmode="numeric" value="${esc(p.year)}" placeholder="—"></div>
-      <div class="fld"><label>SAVE TO</label><select id="fld-target"><option value="collection">SHELF</option><option value="wishlist">WISHLIST</option></select></div>
-    </div>`;
-  document.getElementById('add-foot').style.display='flex';
+      <div class="fld"><label>SAVE TO</label><select id="fld-target"><option value="collection" ${curTarget==='collection'?'selected':''}>SHELF</option><option value="wishlist" ${curTarget==='wishlist'?'selected':''}>WISHLIST</option></select></div>
+    </div>
+    ${editing?`<div class="field-grid" style="margin-top:10px">
+      <div class="fld"><label>DEVELOPER</label><input id="fld-dev" value="${esc(p.developer||'')}"></div>
+      <div class="fld"><label>PUBLISHER</label><input id="fld-pub" value="${esc(p.publisher||'')}"></div>
+      <div class="fld" style="grid-column:1/-1"><label>GENRE (| separated)</label><input id="fld-genre" value="${esc(p.genre||'')}"></div>
+      <div class="fld"><label>BARCODE</label><input id="fld-barcode" value="${esc(p.barcode||'')}"></div>
+      <div class="fld"><label>COVER URL</label><input id="fld-cover" value="${esc(p.cover_url||'')}"></div>
+      <div class="fld" style="grid-column:1/-1"><label>NOTES</label><input id="fld-notes" value="${esc(p.notes||'')}"></div>
+    </div>`:''}`;
+  const foot=document.getElementById('add-foot');foot.style.display='flex';
+  const back=document.getElementById('add-back');back.textContent=editing?'CANCEL':'BACK';back.onclick=editing?closeAdd:backToSearch;
+  document.getElementById('add-save').textContent=editing?'SAVE CHANGES':'SAVE TO SHELF';
 }
 async function saveGame(){
   const p=pendingPick;if(!p)return;
-  const title=document.getElementById('fld-title').value.trim();if(!title){alert('Give it a title.');return;}
-  const platform_id=document.getElementById('fld-platform').value;
-  const target=document.getElementById('fld-target').value;
+  const title=val('fld-title');if(!title){alert('Give it a title.');return;}
+  const platform_id=val('fld-platform');const target=val('fld-target');
   if(!GH_TOKEN&&!(await promptKey('gh')))return;
-  const btn=document.getElementById('add-save');btn.textContent='SAVING…';btn.disabled=true;
-  const nextUid=games.reduce((m,g)=>Math.max(m,parseInt(g.uid)||0),0)+1;
-  const row={
-    uid:String(nextUid),title,platform:PMAP[platform_id].name,platform_id,
-    format:document.getElementById('fld-format').value,region:document.getElementById('fld-region').value,
-    year:document.getElementById('fld-year').value.trim(),developer:p.developer||'',publisher:p.publisher||'',
-    genre:p.genre||'',rawg_id:p.rawg_id||'',cover_url:p.cover_url||'',rating:p.rating||'',
-    completed:'',condition:document.getElementById('fld-condition').value,box_set:'',barcode:'',
-    wishlist:target==='wishlist'?'true':'',hidden:'',notes:'',added:new Date().toISOString().slice(0,10)
-  };
-  const where=target==='wishlist'?'wishlist':'shelf';
+  const btn=document.getElementById('add-save');const lbl=btn.textContent;btn.textContent='SAVING…';btn.disabled=true;
+  const editing=!!p.editUid;const pname=PMAP[platform_id].name;
+  const base={title,platform:pname,platform_id,format:val('fld-format'),region:val('fld-region'),
+    year:val('fld-year'),condition:val('fld-condition'),wishlist:target==='wishlist'?'true':''};
   try{
-    await githubWrite(buildCsv([...games,row]),`Add to ${where}: ${title} (${PMAP[platform_id].name})`);
-    games.push(row);refreshBadges();populateFilters();
-    if(target!=='wishlist'){setPlatform(platform_id);}
-    closeAdd();go(target==='wishlist'?'wishlist':'collection');
-    toast(`ADDED · ${title.toUpperCase().slice(0,22)}`);
+    if(editing){
+      const g=games.find(x=>x.uid===p.editUid);if(!g)throw new Error('Row not found.');
+      const backup={...g};
+      Object.assign(g,base,{developer:val('fld-dev'),publisher:val('fld-pub'),genre:val('fld-genre'),
+        barcode:val('fld-barcode'),cover_url:val('fld-cover'),notes:val('fld-notes')});
+      try{await githubWrite(buildCsv(games),`Edit: ${title} (${pname})`);}
+      catch(e){Object.assign(g,backup);throw e;}
+      refreshBadges();populateFilters();closeAdd();
+      go(g.wishlist==='true'?'wishlist':'collection');if(g.wishlist!=='true')setPlatform(platform_id);
+      openDetail(p.editUid);toast('SAVED');
+    }else{
+      const nextUid=games.reduce((m,g)=>Math.max(m,parseInt(g.uid)||0),0)+1;
+      const row={uid:String(nextUid),...base,developer:p.developer||'',publisher:p.publisher||'',
+        genre:p.genre||'',rawg_id:p.rawg_id||'',cover_url:p.cover_url||'',rating:p.rating||'',
+        completed:'',box_set:'',barcode:'',hidden:'',notes:'',added:new Date().toISOString().slice(0,10)};
+      await githubWrite(buildCsv([...games,row]),`Add to ${row.wishlist?'wishlist':'shelf'}: ${title} (${pname})`);
+      games.push(row);refreshBadges();populateFilters();
+      if(!row.wishlist)setPlatform(platform_id);
+      closeAdd();go(row.wishlist?'wishlist':'collection');
+      toast(`ADDED · ${title.toUpperCase().slice(0,22)}`);
+    }
   }catch(e){console.error(e);alert('Could not save to GitHub.\n\n'+e.message);}
-  finally{btn.textContent='SAVE TO SHELF';btn.disabled=false;}
+  finally{btn.textContent=lbl;btn.disabled=false;}
 }
 
 /* ---------- swipe ---------- */

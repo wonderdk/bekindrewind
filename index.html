@@ -285,6 +285,10 @@ header{background:#070b07;border-bottom:1px solid var(--term);box-shadow:0 1px 0
 .logo-mark{background:var(--term);color:var(--ink);font-size:17px;padding:1px 6px;letter-spacing:0;box-shadow:var(--glow);}
 .logo-text{color:var(--term);font-size:20px;letter-spacing:.14em;text-shadow:var(--glow);}
 .stat{color:#59b57c;} .stat strong{color:var(--term);text-shadow:var(--glow);}
+.app-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.04em;color:var(--term);
+  border:1px solid #1d4a2a;border-radius:3px;padding:6px 10px;white-space:nowrap;text-decoration:none;}
+.app-link:hover{color:var(--term-br);border-color:var(--term);text-shadow:var(--glow);box-shadow:var(--glow);}
+@media(max-width:560px){.app-link{padding:6px;gap:0}.app-link-t{display:none}.app-link svg{width:16px;height:16px}}
 
 /* --- nav: DOS menu bar, inverted active --- */
 nav{gap:4px;}
@@ -436,9 +440,9 @@ input[type=checkbox]{accent-color:var(--term);}
     <div class="nav-item wishlist" id="nav-wishlist" onclick="switchView('wishlist')">Wishlist<div class="badge" id="wish-badge"></div></div>
     <div class="nav-item tonight" id="nav-tonight" onclick="switchView('tonight')">Tonight<div class="badge" id="badge"></div></div>
     <div class="nav-item" id="nav-stats" onclick="switchView('stats')">Stats</div>
-    <a class="nav-item" href="games.html" title="Physical game collection" style="text-decoration:none">GAMES ▸</a>
   </nav>
   <div style="display:flex;align-items:center;gap:10px">
+    <a class="app-link" href="games.html" title="Physical game collection"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="1" width="10" height="13" rx="1" fill="currentColor"/><rect x="5" y="3" width="6" height="4" fill="#070b07"/><rect x="4" y="9" width="8" height="1" fill="#070b07"/><rect x="4" y="11" width="8" height="1" fill="#070b07"/></svg><span class="app-link-t">GAMES</span></a>
     <div class="stat"><strong id="total">0</strong> titles</div>
     <button class="add-btn" id="cache-btn" style="display:none;font-size:13px" onclick="cacheAllTmdb()" title="Download TMDB info for all films into the sheet">⭳</button>
     <button class="add-btn" onclick="openAddModal()" title="Add film">+</button>

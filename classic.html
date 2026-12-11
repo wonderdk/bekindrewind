@@ -27,6 +27,10 @@
   .badge{position:absolute;top:2px;right:2px;background:#FFD600;color:#003087;font-size:9px;font-weight:700;min-width:14px;height:14px;border-radius:7px;display:none;align-items:center;justify-content:center;padding:0 3px}
   .stat{color:#9BA3C4;font-size:12px}
   .stat strong{color:#FFD600}
+  .app-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.04em;color:#FFD600;
+    border:1px solid #0a4ab0;border-radius:3px;padding:6px 10px;white-space:nowrap;text-decoration:none;}
+  .app-link:hover{background:#FFD600;color:#003087;border-color:#FFD600}
+  @media(max-width:560px){.app-link{padding:6px;gap:0}.app-link-t{display:none}.app-link svg{width:16px;height:16px}}
  .toolbar{background:#0f1628;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px solid #2a3460;position:sticky;top:56px;z-index:90;}
 .search-wrap{position:relative;width:100%;}
 .search{background:#0f1628;border:1px solid #2a3460;border-radius:4px;padding:7px 34px 7px 12px;color:#fff;font-size:13px;width:100%;outline:none;}
@@ -250,9 +254,9 @@ html,body{overflow-x:hidden;max-width:100%}
     <div class="nav-item wishlist" id="nav-wishlist" onclick="switchView('wishlist')">Wishlist<div class="badge" id="wish-badge"></div></div>
     <div class="nav-item tonight" id="nav-tonight" onclick="switchView('tonight')">Tonight<div class="badge" id="badge"></div></div>
     <div class="nav-item" id="nav-stats" onclick="switchView('stats')">Stats</div>
-    <a class="nav-item" href="games.html" title="Physical game collection" style="text-decoration:none">GAMES ▸</a>
   </nav>
   <div style="display:flex;align-items:center;gap:10px">
+    <a class="app-link" href="games.html" title="Physical game collection"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="3" y="1" width="10" height="13" rx="1" fill="currentColor"/><rect x="5" y="3" width="6" height="4" fill="#003087"/><rect x="4" y="9" width="8" height="1" fill="#003087"/><rect x="4" y="11" width="8" height="1" fill="#003087"/></svg><span class="app-link-t">GAMES</span></a>
     <div class="stat"><strong id="total">0</strong> titles</div>
     <button class="add-btn" id="cache-btn" style="display:none;font-size:13px" onclick="cacheAllTmdb()" title="Download TMDB info for all films into the sheet">⭳</button>
     <button class="add-btn" onclick="openAddModal()" title="Add film">+</button>
