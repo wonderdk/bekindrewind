@@ -417,12 +417,12 @@ input[type=checkbox]{accent-color:var(--term);}
 
 
 /* --- nav badge fit + mobile tightening --- */
-.nav-item.wishlist,.nav-item.tonight{padding-right:21px;position:relative;}
+.nav-item.tonight{padding-right:21px;position:relative;}
 .nav-item .badge{right:3px;top:3px;}
 @media(max-width:600px){
   nav{gap:1px;}
   .nav-item{font-size:12px;padding:3px 5px;letter-spacing:.02em;}
-  .nav-item.wishlist,.nav-item.tonight{padding-right:16px;}
+  .nav-item.tonight{padding-right:16px;}
   .badge{font-size:8px;min-width:11px;height:11px;}
 }
 
@@ -437,7 +437,7 @@ input[type=checkbox]{accent-color:var(--term);}
   </div>
   <nav>
     <div class="nav-item active" id="nav-collection" onclick="switchView('collection')">Collection</div>
-    <div class="nav-item wishlist" id="nav-wishlist" onclick="switchView('wishlist')">Wishlist<div class="badge" id="wish-badge"></div></div>
+    <div class="nav-item wishlist" id="nav-wishlist" onclick="switchView('wishlist')">Wishlist</div>
     <div class="nav-item tonight" id="nav-tonight" onclick="switchView('tonight')">Tonight<div class="badge" id="badge"></div></div>
     <div class="nav-item" id="nav-stats" onclick="switchView('stats')">Stats</div>
   </nav>
